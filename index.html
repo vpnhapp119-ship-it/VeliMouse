@@ -132,37 +132,43 @@
     .feature h3 { margin: 0 0 8px; font-size: 16px; }
     .feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 
-    .rivals { padding: 8px 0 94px; }
-    .rivals-panel {
-      padding: clamp(24px, 5vw, 46px); border: 1px solid #22c55e26; border-radius: 20px;
-      background: radial-gradient(ellipse at 100% 0%, #22c55e12, transparent 38%), var(--surface);
+    .rivals { padding: 8px 0 44px; }
+    .preset-panel, .png-panel {
+      padding: clamp(24px, 5vw, 42px); border: 1px solid #ffffff0c; border-radius: 20px;
+      background: radial-gradient(ellipse at 100% 0%, #22c55e0c, transparent 38%), var(--surface);
     }
-    .rivals-top { display: flex; align-items: start; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
-    .rivals-top h2 { max-width: 600px; }
+    .png-panel { margin-top: 18px; }
+    .rivals-top { display: flex; align-items: start; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+    .rivals-top h2 { max-width: 700px; }
     .game-tag { padding: 7px 10px; border: 1px solid #22c55e45; color: var(--green-bright); border-radius: 999px; font: 10px var(--mono); white-space: nowrap; }
-    .rivals-note { max-width: none; margin: -14px 0 20px; }
-    .decal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .decal {
-      min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 14px;
-      background: #101013; display: flex; flex-direction: column; gap: 15px;
+    .preset-grid, .png-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .preset-card, .png-card {
+      min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 14px;
+      background: #101013;
     }
-    .decal-name { font-size: 14px; font-weight: 600; }
-    .decal-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .decal-id { overflow: hidden; color: #c4c4ca; font: 11px var(--mono); text-overflow: ellipsis; white-space: nowrap; }
-    .copy-btn {
-      min-height: 32px; padding: 0 10px; flex: 0 0 auto; border: 1px solid #45454b;
-      border-radius: 8px; color: var(--text); background: #222226; cursor: pointer;
-      font-size: 11px; transition: border-color .18s ease, color .18s ease, background .18s ease;
+    .preset-card { min-height: 174px; padding: 17px; display: flex; flex-direction: column; }
+    .preset-number { color: #696970; font: 10px var(--mono); }
+    .preset-card h3, .png-card h3 { margin: 10px 0 13px; font-size: 15px; line-height: 1.25; }
+    .preset-values { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .preset-value { padding: 6px 8px; border: 1px solid #333338; border-radius: 7px; color: #d4d4d8; background: #1b1b1f; font: 10px var(--mono); }
+    .preset-value strong { color: var(--green-bright); font-weight: 500; }
+    .color-value { display: inline-flex; align-items: center; gap: 5px; }
+    .color-chip { width: 8px; height: 8px; border: 1px solid #ffffff77; border-radius: 50%; }
+    .png-intro { max-width: 630px; margin: -10px 0 22px; color: var(--muted); font-size: 13px; }
+    .png-card { display: flex; flex-direction: column; }
+    .png-preview {
+      aspect-ratio: 1.55; display: grid; place-items: center; overflow: hidden;
+      background-color: #202023;
+      background-image: linear-gradient(45deg, #303035 25%, transparent 25%), linear-gradient(-45deg, #303035 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #303035 75%), linear-gradient(-45deg, transparent 75%, #303035 75%);
+      background-size: 18px 18px; background-position: 0 0, 0 9px, 9px -9px, -9px 0;
     }
-    .copy-btn:hover { border-color: var(--green); color: var(--green-bright); }
-    .copy-btn.copied { border-color: var(--green); color: #052e16; background: var(--green); }
-    .tips { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; margin-top: 14px; padding: 18px; border-radius: 14px; background: #0e0e10; }
-    .tips-title { margin: 0 0 10px; color: var(--text); font-size: 13px; font-weight: 600; }
-    .settings-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .setting { padding: 7px 10px; border-radius: 8px; color: #d4d4d8; background: #1d1d20; font: 10px var(--mono); }
-    .setting b { color: var(--green-bright); font-weight: 500; }
-    .toast { min-width: 96px; color: var(--green-bright); font: 11px var(--mono); opacity: 0; transition: opacity .2s ease; text-align: right; }
-    .toast.visible { opacity: 1; }
+    .png-preview img { width: 100px; height: 100px; object-fit: contain; image-rendering: auto; filter: drop-shadow(0 5px 13px #0009); }
+    .png-info { padding: 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .png-info h3 { margin: 0; font-size: 14px; }
+    .png-size { display: block; margin-top: 4px; color: var(--muted); font: 9px var(--mono); }
+    .png-download { min-height: 34px; padding: 0 10px; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #22c55e55; border-radius: 8px; color: var(--green-bright); font-size: 11px; transition: background .18s ease, color .18s ease; }
+    .png-download:hover { color: #052e16; background: var(--green); }
+    .png-download svg { width: 14px; height: 14px; }
 
     .steps { padding-top: 4px; }
     .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
@@ -180,7 +186,7 @@
 
     @media (max-width: 800px) {
       .features { grid-template-columns: repeat(2, 1fr); }
-      .decal-grid { grid-template-columns: repeat(2, 1fr); }
+      .preset-grid, .png-grid { grid-template-columns: repeat(2, 1fr); }
       .reticle-demo { right: 9%; transform: translateY(-42%) scale(.8); }
       .nav { gap: 17px; }
     }
@@ -211,12 +217,15 @@
       .feature p { font-size: 12px; }
       .rivals { padding-bottom: 68px; }
       .rivals-panel { padding: 22px 15px; border-radius: 17px; }
-      .decal-grid { gap: 8px; }
-      .decal { padding: 12px 10px; }
-      .decal-name { font-size: 13px; }
-      .copy-btn { padding-inline: 8px; }
-      .tips { grid-template-columns: 1fr; gap: 12px; padding: 14px; }
-      .toast { text-align: left; min-height: 16px; }
+      .rivals { padding-bottom: 28px; }
+      .preset-panel, .png-panel { padding: 22px 15px; border-radius: 17px; }
+      .preset-grid, .png-grid { gap: 8px; }
+      .preset-card { min-height: 180px; padding: 13px 11px; }
+      .preset-card h3 { font-size: 13px; }
+      .preset-value { padding: 5px 6px; font-size: 9px; }
+      .png-preview img { width: 82px; height: 82px; }
+      .png-info { padding: 10px 9px; align-items: flex-start; flex-direction: column; }
+      .png-download { min-height: 32px; }
       .steps-grid { grid-template-columns: 1fr; gap: 0; }
       .step { padding: 18px 4px; }
       .step h3 { margin-top: 13px; }
@@ -292,28 +301,74 @@
     </section>
 
     <section class="rivals shell" id="rivals">
-      <div class="rivals-panel">
+      <div class="preset-panel">
         <div class="rivals-top">
-          <div><div class="section-kicker">Roblox · RIVALS</div><h2>Готовые коды<br>и прицелы</h2></div>
-          <span class="game-tag">DECAL ID / CUSTOM DECAL</span>
+          <div><div class="section-kicker">Roblox · RIVALS</div><h2>Готовые пресеты настроек прицела</h2></div>
+          <span class="game-tag">НАСТРОЙКИ ИГРЫ</span>
         </div>
-        <p class="section-note rivals-note">Скопируй ID и вставь его в меню Import или поле Custom Decal в RIVALS.</p>
-        <div class="decal-grid">
-          <article class="decal"><span class="decal-name">Among Us</span><div class="decal-bottom"><code class="decal-id">11770890261</code><button class="copy-btn" data-copy="11770890261">Скопировать</button></div></article>
-          <article class="decal"><span class="decal-name">Котик Kitty</span><div class="decal-bottom"><code class="decal-id">5669442179</code><button class="copy-btn" data-copy="5669442179">Скопировать</button></div></article>
-          <article class="decal"><span class="decal-name">Сердечко</span><div class="decal-bottom"><code class="decal-id">11754490336</code><button class="copy-btn" data-copy="11754490336">Скопировать</button></div></article>
-          <article class="decal"><span class="decal-name">Глаз Шаринган</span><div class="decal-bottom"><code class="decal-id">11770781108</code><button class="copy-btn" data-copy="11770781108">Скопировать</button></div></article>
-        </div>
-        <div class="tips">
-          <div>
-            <p class="tips-title">Настройки про-точки для RIVALS</p>
-            <div class="settings-list">
-              <span class="setting">Static: <b>ON</b></span>
-              <span class="setting">Dot Thickness: <b>3–4</b></span>
-              <span class="setting">Outline: <b>Black</b></span>
+        <div class="preset-grid">
+          <article class="preset-card">
+            <span class="preset-number">PRESET / 01</span><h3>Про-точка (Хедшоты)</h3>
+            <div class="preset-values">
+              <span class="preset-value">Dot Size: <strong>2</strong></span>
+              <span class="preset-value">Dot Thickness: <strong>3</strong></span>
+              <span class="preset-value color-value"><i class="color-chip" style="background:#00ff00"></i>Green <strong>#00FF00</strong></span>
+              <span class="preset-value">Outline: <strong>Black</strong></span>
             </div>
-          </div>
-          <span class="toast" role="status" aria-live="polite">Скопировано!</span>
+          </article>
+          <article class="preset-card">
+            <span class="preset-number">PRESET / 02</span><h3>Тонкий крестик</h3>
+            <div class="preset-values">
+              <span class="preset-value">Line Length: <strong>4</strong></span>
+              <span class="preset-value">Line Thickness: <strong>1</strong></span>
+              <span class="preset-value">Gap: <strong>2</strong></span>
+              <span class="preset-value color-value"><i class="color-chip" style="background:#00ffff"></i>Cyan <strong>#00FFFF</strong></span>
+            </div>
+          </article>
+          <article class="preset-card">
+            <span class="preset-number">PRESET / 03</span><h3>Динамический круг</h3>
+            <div class="preset-values">
+              <span class="preset-value">Circle Radius: <strong>8</strong></span>
+              <span class="preset-value">Circle Thickness: <strong>2</strong></span>
+              <span class="preset-value">Dot: <strong>OFF</strong></span>
+              <span class="preset-value color-value"><i class="color-chip" style="background:#ffffff"></i>Color: <strong>White</strong></span>
+            </div>
+          </article>
+          <article class="preset-card">
+            <span class="preset-number">PRESET / 04</span><h3>Неоновый крест с точкой</h3>
+            <div class="preset-values">
+              <span class="preset-value">Dot: <strong>2</strong></span>
+              <span class="preset-value">Line Length: <strong>5</strong></span>
+              <span class="preset-value">Gap: <strong>3</strong></span>
+              <span class="preset-value color-value"><i class="color-chip" style="background:#ff00aa"></i>Pink <strong>#FF00AA</strong></span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="png-panel">
+        <div class="rivals-top">
+          <div><div class="section-kicker">Прозрачные PNG · VeliMouse</div><h2>Пак готовых PNG-прицелов</h2></div>
+          <span class="game-tag">ДЛЯ ЛЮБОЙ ИГРЫ</span>
+        </div>
+        <p class="png-intro">Скачай картинку и загрузи её в режим «Своя картинка» в VeliMouse.</p>
+        <div class="png-grid">
+          <article class="png-card">
+            <div class="png-preview"><img src="assets/crosshairs/smiley.png" alt="Прозрачный PNG-прицел Смайлик" width="100" height="100"></div>
+            <div class="png-info"><div><h3>Смайлик</h3><span class="png-size">PNG · прозрачный фон</span></div><a class="png-download" href="assets/crosshairs/smiley.png" download="VeliMouse-smiley.png" aria-label="Скачать PNG Смайлик"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>PNG</a></div>
+          </article>
+          <article class="png-card">
+            <div class="png-preview"><img src="assets/crosshairs/cat.png" alt="Прозрачный PNG-прицел Котик" width="100" height="100"></div>
+            <div class="png-info"><div><h3>Котик</h3><span class="png-size">PNG · прозрачный фон</span></div><a class="png-download" href="assets/crosshairs/cat.png" download="VeliMouse-cat.png" aria-label="Скачать PNG Котик"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>PNG</a></div>
+          </article>
+          <article class="png-card">
+            <div class="png-preview"><img src="assets/crosshairs/target.png" alt="Прозрачный PNG-прицел Мишень" width="100" height="100"></div>
+            <div class="png-info"><div><h3>Мишень</h3><span class="png-size">PNG · прозрачный фон</span></div><a class="png-download" href="assets/crosshairs/target.png" download="VeliMouse-target.png" aria-label="Скачать PNG Мишень"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>PNG</a></div>
+          </article>
+          <article class="png-card">
+            <div class="png-preview"><img src="assets/crosshairs/sword.png" alt="Прозрачный PNG-прицел Меч" width="100" height="100"></div>
+            <div class="png-info"><div><h3>Меч</h3><span class="png-size">PNG · прозрачный фон</span></div><a class="png-download" href="assets/crosshairs/sword.png" download="VeliMouse-sword.png" aria-label="Скачать PNG Меч"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>PNG</a></div>
+          </article>
         </div>
       </div>
     </section>
@@ -337,52 +392,5 @@
     </div>
   </footer>
 
-  <script>
-    const buttons = document.querySelectorAll("[data-copy]");
-    const toast = document.querySelector(".toast");
-    let toastTimer;
-
-    async function copyText(value) {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(value);
-        return;
-      }
-      const field = document.createElement("textarea");
-      field.value = value;
-      field.setAttribute("readonly", "");
-      field.style.position = "fixed";
-      field.style.opacity = "0";
-      document.body.append(field);
-      field.select();
-      const copied = document.execCommand("copy");
-      field.remove();
-      if (!copied) throw new Error("Clipboard unavailable");
-    }
-
-    buttons.forEach((button) => {
-      button.addEventListener("click", async () => {
-        try {
-          await copyText(button.dataset.copy);
-          button.classList.add("copied");
-          button.textContent = "Скопировано";
-          toast.classList.add("visible");
-          window.clearTimeout(toastTimer);
-          toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 1800);
-          window.setTimeout(() => {
-            button.classList.remove("copied");
-            button.textContent = "Скопировать";
-          }, 1600);
-        } catch {
-          toast.textContent = "Не удалось скопировать";
-          toast.classList.add("visible");
-          window.clearTimeout(toastTimer);
-          toastTimer = window.setTimeout(() => {
-            toast.classList.remove("visible");
-            toast.textContent = "Скопировано!";
-          }, 2200);
-        }
-      });
-    });
-  </script>
 </body>
 </html>
