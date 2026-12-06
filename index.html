@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="VeliMouse — бесплатный оверлей прицела для Windows с попиксельной прозрачностью, горячими клавишами и поддержкой PNG.">
+  <title>VeliMouse — целься точнее</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09090b;
+      --surface: #18181b;
+      --surface-raised: #202023;
+      --line: #303034;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --green: #22c55e;
+      --green-bright: #62f58e;
+      --mono: "DM Mono", Consolas, monospace;
+      --sans: "Space Grotesk", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .shell { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ffffff0d;
+      position: relative;
+      z-index: 3;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 700; letter-spacing: 0; }
+    .brand-mark {
+      width: 28px; height: 28px; display: grid; place-items: center;
+      border: 1px solid #22c55e80; border-radius: 8px; color: var(--green);
+      position: relative;
+    }
+    .brand-mark::before, .brand-mark::after { content: ""; position: absolute; background: currentColor; }
+    .brand-mark::before { width: 14px; height: 2px; }
+    .brand-mark::after { width: 2px; height: 14px; }
+    .nav { display: flex; align-items: center; gap: 29px; color: #c4c4ca; font-size: 13px; }
+    .nav a:hover { color: var(--green-bright); }
+    .download {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 46px; padding: 0 17px; border-radius: 10px;
+      color: #052e16; background: var(--green); font-weight: 700; font-size: 13px;
+      transition: background .18s ease, transform .18s ease;
+    }
+    .download:hover { background: var(--green-bright); transform: translateY(-2px); }
+    .download svg { width: 17px; height: 17px; }
+    .download-compact { display: none; }
+
+    .hero {
+      min-height: 610px;
+      position: relative;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      border-bottom: 1px solid #ffffff0d;
+      background: #101013;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -2;
+      background-image: url("https://assets2.razerzone.com/blog/wp-content/uploads/2026/11/CyberWeekend_Blog3_Header.png.webp");
+      background-position: center center; background-size: cover;
+      filter: saturate(.92);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(90deg, #09090bf5 0%, #09090bd9 38%, #09090b68 72%, #09090b9c 100%),
+                  linear-gradient(0deg, #09090b 0%, transparent 34%, #09090b24 100%);
+    }
+    .hero-content { padding-block: 84px 104px; position: relative; }
+    .eyebrow, .section-kicker {
+      color: var(--green); font: 11px var(--mono); text-transform: uppercase;
+      letter-spacing: 1.8px;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 9px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 14px #22c55eaa; }
+    h1 { max-width: 700px; margin: 20px 0 15px; font-size: clamp(52px, 8vw, 94px); line-height: .96; letter-spacing: 0; }
+    h1 span { color: var(--green); }
+    .hero-copy { max-width: 475px; margin: 0; color: #d4d4d8; font-size: 17px; line-height: 1.7; }
+    .hero-actions { display: flex; align-items: center; gap: 17px; margin-top: 30px; flex-wrap: wrap; }
+    .requirements { color: #b7b7bf; font: 11px var(--mono); }
+    .hero-footnote { margin-top: 20px; color: #a1a1aa; font-size: 12px; }
+    .hero-footnote strong { color: #e4e4e7; font-weight: 500; }
+    .reticle-demo {
+      width: 104px; height: 104px; position: absolute; right: 12%; top: 45%;
+      transform: translateY(-50%); display: grid; place-items: center;
+      border: 1px solid #ffffff20; border-radius: 50%;
+      box-shadow: 0 0 0 15px #ffffff08, 0 0 0 44px #ffffff06;
+    }
+    .reticle-demo::before, .reticle-demo::after { content: ""; position: absolute; background: var(--green-bright); box-shadow: 0 0 12px #22c55e; }
+    .reticle-demo::before { width: 36px; height: 2px; }
+    .reticle-demo::after { width: 2px; height: 36px; }
+    .reticle-center { width: 5px; height: 5px; border: 1px solid #031b0a; background: var(--green-bright); border-radius: 50%; z-index: 1; }
+    .reticle-label { position: absolute; right: -54px; bottom: -34px; color: #f4f4f5; font: 10px var(--mono); white-space: nowrap; }
+    .scroll-cue { position: absolute; bottom: 23px; left: 50%; transform: translateX(-50%); color: #b4b4bb; font: 10px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; }
+    .scroll-cue::after { content: ""; display: block; width: 1px; height: 24px; margin: 9px auto 0; background: var(--green); }
+
+    .section { padding: 92px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 30px; }
+    h2 { margin: 9px 0 0; max-width: 650px; font-size: clamp(30px, 4vw, 43px); line-height: 1.08; letter-spacing: 0; }
+    .section-note { margin: 0 0 3px; max-width: 285px; color: var(--muted); font-size: 13px; }
+    .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .feature {
+      min-height: 210px; padding: 21px; border-radius: 20px; background: var(--surface);
+      border: 1px solid #ffffff08; position: relative; overflow: hidden;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .feature:hover { transform: translateY(-4px); border-color: #22c55e55; }
+    .feature-index { color: #626269; font: 10px var(--mono); }
+    .feature-icon { width: 38px; height: 38px; margin: 19px 0 17px; border-radius: 12px; display: grid; place-items: center; color: var(--green); background: #22c55e12; }
+    .feature-icon svg { width: 19px; height: 19px; }
+    .feature h3 { margin: 0 0 8px; font-size: 16px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    .rivals { padding: 8px 0 94px; }
+    .rivals-panel {
+      padding: clamp(24px, 5vw, 46px); border: 1px solid #22c55e26; border-radius: 20px;
+      background: radial-gradient(ellipse at 100% 0%, #22c55e12, transparent 38%), var(--surface);
+    }
+    .rivals-top { display: flex; align-items: start; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .rivals-top h2 { max-width: 600px; }
+    .game-tag { padding: 7px 10px; border: 1px solid #22c55e45; color: var(--green-bright); border-radius: 999px; font: 10px var(--mono); white-space: nowrap; }
+    .rivals-note { max-width: none; margin: -14px 0 20px; }
+    .decal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .decal {
+      min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 14px;
+      background: #101013; display: flex; flex-direction: column; gap: 15px;
+    }
+    .decal-name { font-size: 14px; font-weight: 600; }
+    .decal-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .decal-id { overflow: hidden; color: #c4c4ca; font: 11px var(--mono); text-overflow: ellipsis; white-space: nowrap; }
+    .copy-btn {
+      min-height: 32px; padding: 0 10px; flex: 0 0 auto; border: 1px solid #45454b;
+      border-radius: 8px; color: var(--text); background: #222226; cursor: pointer;
+      font-size: 11px; transition: border-color .18s ease, color .18s ease, background .18s ease;
+    }
+    .copy-btn:hover { border-color: var(--green); color: var(--green-bright); }
+    .copy-btn.copied { border-color: var(--green); color: #052e16; background: var(--green); }
+    .tips { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; margin-top: 14px; padding: 18px; border-radius: 14px; background: #0e0e10; }
+    .tips-title { margin: 0 0 10px; color: var(--text); font-size: 13px; font-weight: 600; }
+    .settings-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .setting { padding: 7px 10px; border-radius: 8px; color: #d4d4d8; background: #1d1d20; font: 10px var(--mono); }
+    .setting b { color: var(--green-bright); font-weight: 500; }
+    .toast { min-width: 96px; color: var(--green-bright); font: 11px var(--mono); opacity: 0; transition: opacity .2s ease; text-align: right; }
+    .toast.visible { opacity: 1; }
+
+    .steps { padding-top: 4px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+    .step { padding: 21px; border-top: 1px solid var(--line); }
+    .step-num { display: flex; align-items: center; gap: 10px; color: var(--green); font: 11px var(--mono); }
+    .step-num::after { content: ""; width: 35px; height: 1px; background: #22c55e66; }
+    .step h3 { margin: 20px 0 8px; font-size: 17px; }
+    .step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .step code { color: #d4d4d8; font-family: var(--mono); font-size: 11px; }
+
+    footer { border-top: 1px solid #ffffff12; }
+    .footer-inner { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 12px; }
+    .footer-inner .brand { color: var(--text); }
+    .footer-note { font: 10px var(--mono); }
+
+    @media (max-width: 800px) {
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .decal-grid { grid-template-columns: repeat(2, 1fr); }
+      .reticle-demo { right: 9%; transform: translateY(-42%) scale(.8); }
+      .nav { gap: 17px; }
+    }
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 32px, 440px); }
+      .topbar { height: 66px; }
+      .nav { display: none; }
+      .topbar > .download { min-height: 39px; padding-inline: 11px; font-size: 11px; }
+      .download-full { display: none; }
+      .download-compact { display: inline; }
+      .hero { min-height: 650px; }
+      .hero::before { background-position: 58% center; }
+      .hero::after { background: linear-gradient(90deg, #09090bf2, #09090bd1 58%, #09090b82), linear-gradient(0deg, #09090b 0%, transparent 38%); }
+      .hero-content { padding-block: 85px 110px; }
+      h1 { font-size: clamp(52px, 16vw, 74px); }
+      .hero-copy { max-width: 350px; font-size: 15px; }
+      .reticle-demo { width: 76px; height: 76px; right: 11%; top: 75%; transform: translateY(-50%) scale(.72); }
+      .reticle-label { right: -46px; }
+      .hero-actions { align-items: flex-start; flex-direction: column; gap: 11px; }
+      .hero-actions > .download { font-size: 12px; }
+      .section { padding: 69px 0; }
+      .section-head, .rivals-top { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .section-note { max-width: 100%; }
+      .features { gap: 9px; }
+      .feature { min-height: 205px; padding: 15px; border-radius: 16px; }
+      .feature-icon { margin: 15px 0 13px; }
+      .feature h3 { font-size: 14px; }
+      .feature p { font-size: 12px; }
+      .rivals { padding-bottom: 68px; }
+      .rivals-panel { padding: 22px 15px; border-radius: 17px; }
+      .decal-grid { gap: 8px; }
+      .decal { padding: 12px 10px; }
+      .decal-name { font-size: 13px; }
+      .copy-btn { padding-inline: 8px; }
+      .tips { grid-template-columns: 1fr; gap: 12px; padding: 14px; }
+      .toast { text-align: left; min-height: 16px; }
+      .steps-grid { grid-template-columns: 1fr; gap: 0; }
+      .step { padding: 18px 4px; }
+      .step h3 { margin-top: 13px; }
+      .footer-inner { padding-block: 20px; align-items: flex-start; flex-direction: column; gap: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar shell">
+    <a class="brand" href="#top" aria-label="VeliMouse — главная">
+      <span class="brand-mark" aria-hidden="true"></span><span>VELIMOUSE</span>
+    </a>
+    <nav class="nav" aria-label="Навигация">
+      <a href="#features">Возможности</a>
+      <a href="#rivals">RIVALS</a>
+      <a href="#start">Как начать</a>
+    </nav>
+    <a class="download" href="https://github.com/vpnhapp119-ship-it/VeliMouse/releases/latest/download/VeliMouse.exe" download>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="download-label"><span class="download-full">Скачать VeliMouse.exe (Windows)</span><span class="download-compact">Скачать</span></span>
+    </a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-content shell">
+        <div class="eyebrow"><span class="live-dot"></span> Бесплатный игровой оверлей · Windows</div>
+        <h1>Целься<br><span>точнее.</span></h1>
+        <p class="hero-copy">Свой прицел поверх игры. Настрой размер, цвет или поставь любимую PNG-картинку — без лишних программ и сложной установки.</p>
+        <div class="hero-actions">
+          <a class="download" href="https://github.com/vpnhapp119-ship-it/VeliMouse/releases/latest/download/VeliMouse.exe" download>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Скачать VeliMouse.exe (Windows)
+          </a>
+          <span class="requirements">WINDOWS 10 / 11 · БЕСПЛАТНО</span>
+        </div>
+        <p class="hero-footnote"><strong>Включи. Настрой. Играй.</strong> Прицел останется поверх игры.</p>
+      </div>
+      <div class="reticle-demo" aria-hidden="true"><span class="reticle-center"></span><span class="reticle-label">ПРИЦЕЛ АКТИВЕН</span></div>
+      <div class="scroll-cue" aria-hidden="true">Листай вниз</div>
+    </section>
+
+    <section class="section shell" id="features">
+      <div class="section-head">
+        <div><div class="section-kicker">Точно под тебя</div><h2>Ничего лишнего.<br>Только контроль.</h2></div>
+        <p class="section-note">Лёгкий оверлей для тех, кому важна каждая деталь прицела.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <span class="feature-index">01 / ПРОЗРАЧНОСТЬ</span>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.6"/><path d="m3.8 7.7 8.2 4.5 8.2-4.5M12 12.2V21" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <h3>PNG без ореолов</h3><p>Попиксельная прозрачность Windows сохраняет чистые края прицелов и аватаров.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-index">02 / СВОЯ ФОРМА</span>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></div>
+          <h3>Точка или крест</h3><p>Мини-точка от 1 пикселя или аккуратный крестик для уверенного хедшота.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-index">03 / ГОРЯЧИЕ КЛАВИШИ</span>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M7 9h1m3 0h1m3 0h1m-9 4h1m3 0h1m3 0h1m-6 3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <h3>Управление в игре</h3><p><kbd>F8</kbd> — скрыть или показать. <kbd>F9</kbd> / <kbd>F10</kbd> — изменить размер.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-index">04 / БЕЗ ЛИШНЕГО</span>
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1-6-4.3-4.2 6-.8L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <h3>Всегда бесплатно</h3><p>Без регистрации и подписки. Лёгкий оверлей не нагружает FPS.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="rivals shell" id="rivals">
+      <div class="rivals-panel">
+        <div class="rivals-top">
+          <div><div class="section-kicker">Roblox · RIVALS</div><h2>Готовые коды<br>и прицелы</h2></div>
+          <span class="game-tag">DECAL ID / CUSTOM DECAL</span>
+        </div>
+        <p class="section-note rivals-note">Скопируй ID и вставь его в меню Import или поле Custom Decal в RIVALS.</p>
+        <div class="decal-grid">
+          <article class="decal"><span class="decal-name">Among Us</span><div class="decal-bottom"><code class="decal-id">11770890261</code><button class="copy-btn" data-copy="11770890261">Скопировать</button></div></article>
+          <article class="decal"><span class="decal-name">Котик Kitty</span><div class="decal-bottom"><code class="decal-id">5669442179</code><button class="copy-btn" data-copy="5669442179">Скопировать</button></div></article>
+          <article class="decal"><span class="decal-name">Сердечко</span><div class="decal-bottom"><code class="decal-id">11754490336</code><button class="copy-btn" data-copy="11754490336">Скопировать</button></div></article>
+          <article class="decal"><span class="decal-name">Глаз Шаринган</span><div class="decal-bottom"><code class="decal-id">11770781108</code><button class="copy-btn" data-copy="11770781108">Скопировать</button></div></article>
+        </div>
+        <div class="tips">
+          <div>
+            <p class="tips-title">Настройки про-точки для RIVALS</p>
+            <div class="settings-list">
+              <span class="setting">Static: <b>ON</b></span>
+              <span class="setting">Dot Thickness: <b>3–4</b></span>
+              <span class="setting">Outline: <b>Black</b></span>
+            </div>
+          </div>
+          <span class="toast" role="status" aria-live="polite">Скопировано!</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steps shell" id="start">
+      <div class="section-kicker">Старт за минуту</div>
+      <h2>Три шага — и в игру.</h2>
+      <div class="steps-grid">
+        <article class="step"><div class="step-num">ШАГ 01</div><h3>Скачай приложение</h3><p>Загрузи <code>VeliMouse.exe</code> по кнопке вверху страницы.</p></article>
+        <article class="step"><div class="step-num">ШАГ 02</div><h3>Выбери прицел</h3><p>Открой программу, настрой точку или загрузи PNG-картинку.</p></article>
+        <article class="step"><div class="step-num">ШАГ 03</div><h3>Играй с VeliMouse</h3><p>Оверлей появится по центру экрана. Нажми <code>F8</code>, чтобы скрыть или показать его.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner shell">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>VELIMOUSE</span></a>
+      <span>Бесплатный оверлей прицела для Windows · Автор: VeliMouse Team</span>
+      <span class="footer-note">СДЕЛАНО ДЛЯ ТОЧНОЙ ИГРЫ</span>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll("[data-copy]");
+    const toast = document.querySelector(".toast");
+    let toastTimer;
+
+    async function copyText(value) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+        return;
+      }
+      const field = document.createElement("textarea");
+      field.value = value;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.append(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw new Error("Clipboard unavailable");
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", async () => {
+        try {
+          await copyText(button.dataset.copy);
+          button.classList.add("copied");
+          button.textContent = "Скопировано";
+          toast.classList.add("visible");
+          window.clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 1800);
+          window.setTimeout(() => {
+            button.classList.remove("copied");
+            button.textContent = "Скопировать";
+          }, 1600);
+        } catch {
+          toast.textContent = "Не удалось скопировать";
+          toast.classList.add("visible");
+          window.clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(() => {
+            toast.classList.remove("visible");
+            toast.textContent = "Скопировано!";
+          }, 2200);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
